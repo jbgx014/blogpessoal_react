@@ -1,4 +1,6 @@
 import fotoJuliana from '../../assets/JulianaBorges.jpg';
+import ListaPostagens from '../../components/postagem/listapostagens/ListaPostagens';
+import ModalPostagem from '../../components/postagem/modalpostagem/ModalPostagem';
 
 function Home() {
     //logica da pagina
@@ -12,10 +14,7 @@ function Home() {
                     <p className="text-xl">Ideias, pensamentos e opiniões</p>
 
                     <div className="flex justify-around gap-4">
-                        <div className="rounded text-white 
-                        border-white border-solid border-2 py-2 px-4">
-                            Nova postagem
-                        </div>
+                        <ModalPostagem/>
                     </div>
                 </div>
 
@@ -28,6 +27,8 @@ function Home() {
                 </div>
             </div>
         </div>
+
+         <ListaPostagens />
         </>
     )
 }
