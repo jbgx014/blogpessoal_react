@@ -3,6 +3,7 @@ import type Usuario from "../../models/Usuario";
 import { useNavigate } from "react-router-dom";
 import { cadastrarUsuario } from "../../services/Service";
 import { ClipLoader } from "react-spinners";
+import { ToastAlerta } from "../../utils/ToastAlerta";
 
 function Cadastro() {
 
@@ -49,12 +50,12 @@ function Cadastro() {
 
             try {
                 await cadastrarUsuario(`/usuarios/cadastrar`, usuario, setUsuario)
-                alert('Usuário cadastrado com sucesso!')
+                ToastAlerta("Usuário cadastrado com sucesso!", "sucesso")
             } catch (error) {
-                alert('Erro ao cadastrar o usuário!')
+                ToastAlerta("Erro ao cadastrar o usuário!", "erro")
             }
         } else {
-            alert('Dados do usuário inconsistentes! Verifique as informações do cadastro.')
+            ToastAlerta("Dados do usuário inconsistentes! Verifique as informações do cadastro.", "erro")
             setUsuario({ ...usuario, senha: '' }) //Limpando a Senha no Estado (setUsuario)    ...usuario: Ele cria uma cópia de todos os dados atuais do usuário (nome, e-mail, foto, etc.)    senha: '': Ele "sobrescreve" apenas o campo da senha, deixando-o vazio.   Resultado: O formulário mantém o nome e o e-mail preenchidos (para o usuário não ter que digitar tudo de novo), mas limpa o campo de senha para ele tentar novamente.
             setConfirmarSenha('')
         }
